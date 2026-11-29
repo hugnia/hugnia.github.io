@@ -13,7 +13,8 @@
         "label": "Kairos write-up",
         "url": "https://kairos.jetbrains.com/research/articles/code-in-space-ai-and-xr"
       }
-    ]
+    ],
+    "citations": 0
   },
   {
     "title": "Configurable AI Coding Assistants: Designing For Developers Who Like to Be in Control",
@@ -31,14 +32,16 @@
         "label": "Kairos research brief",
         "url": "https://kairos.jetbrains.com/research/articles/configurable-ai-coding-assistants"
       }
-    ]
+    ],
+    "citations": 2
   },
   {
     "title": "Deriving Personas to Describe Software Development Team Members in the Era of GenAI",
     "year": 2026,
     "paper": "https://doi.org/10.1109/icsme67971.2026.00042",
     "venue": "IEEE International Conference on Software Maintenance (ICSM)",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:kNdYIx-mwKoC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:kNdYIx-mwKoC",
+    "citations": 0
   },
   {
     "title": "Developer Interaction Patterns with Proactive AI: A Five-Day Field Study",
@@ -58,7 +61,8 @@
         "label": "ProAIDE video on LinkedIn",
         "url": "https://lnkd.in/p/d2y2_BHq"
       }
-    ]
+    ],
+    "citations": 16
   },
   {
     "title": "Developer Needs and Feasible Features for AI Assistants in IDEs",
@@ -84,7 +88,8 @@
         "label": "Kairos mirror of the JetBrains write-up",
         "url": "https://kairos.jetbrains.com/research/articles/software-developers-on-ai"
       }
-    ]
+    ],
+    "citations": 15
   },
   {
     "title": "Does In-IDE Calibration of Large Language Models work at Scale?",
@@ -92,7 +97,8 @@
     "paper": "https://doi.org/10.1145/3803437.3805234",
     "venue": "FSE Industry",
     "arxiv": "https://arxiv.org/abs/2510.22614",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:roLk4NBRz8UC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:roLk4NBRz8UC",
+    "citations": 0
   },
   {
     "title": "Evolving with AI: A Longitudinal Analysis of Developer Logs",
@@ -110,26 +116,30 @@
         "label": "Kairos write-up",
         "url": "https://kairos.jetbrains.com/research/articles/understanding-ai-impact-on-developer-workflows"
       }
-    ]
+    ],
+    "citations": 8
   },
   {
     "title": "Exploring multimodal AI--XR interactions for software development: From expert perspectives to semantic code outlines",
     "year": 2026,
     "arxiv": "https://arxiv.org/abs/2611.24334",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:ULOm3_A8WrAC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:ULOm3_A8WrAC",
+    "citations": 0
   },
   {
     "title": "From Disruptions to Discussions: How GenAI Impacts Human Interactions in Software Development",
     "year": 2026,
     "paper": "https://doi.org/10.1109/tse.2026.3655626",
     "venue": "IEEE Transactions on Software Engineering",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:hqOjcs7Dif8C"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:hqOjcs7Dif8C",
+    "citations": 10
   },
   {
     "title": "GAZEAIDE: Recording Gaze Context for Research on AI-Assisted Development",
     "year": 2026,
     "arxiv": "https://arxiv.org/abs/2611.27614",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:YOwf2qJgpHMC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:YOwf2qJgpHMC",
+    "citations": 0
   },
   {
     "title": "Human-AI experience in integrated development environments: a systematic literature review",
@@ -143,7 +153,8 @@
         "label": "Kairos write-up",
         "url": "https://kairos.jetbrains.com/research/articles/what-90-studies-say-about-ai-in-the-ide"
       }
-    ]
+    ],
+    "citations": 60
   },
   {
     "title": "Human-Centered AI in Development Environments",
@@ -156,7 +167,8 @@
     "title": "The AI Era's Lines of Code? A Case Study on What an Engineer's Token Spend Measures",
     "year": 2026,
     "arxiv": "https://arxiv.org/abs/2611.13396",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:KlAtU1dfN6UC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:KlAtU1dfN6UC",
+    "citations": 0
   },
   {
     "title": "Trust-Calibrated Code Review: A Participatory Design Study of Review Workflows for LLM-Generated Multi-File Changes",
@@ -170,7 +182,8 @@
         "label": "JetBrains write-up",
         "url": "https://blog.jetbrains.com/research/2026/10/review-ai-generated/"
       }
-    ]
+    ],
+    "citations": 4
   },
   {
     "title": "AI in Software Engineering: Perceived Roles and Their Impact on Adoption",
@@ -178,13 +191,15 @@
     "paper": "https://doi.org/10.1145/3696630.3730563",
     "venue": "FSE",
     "arxiv": "https://arxiv.org/abs/2504.20329",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:W7OEmFMy1HYC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:W7OEmFMy1HYC",
+    "citations": 20
   },
   {
     "title": "From Teacher to Colleague: How Coding Experience Shapes Developer Perceptions of AI Tools",
     "year": 2025,
     "arxiv": "https://arxiv.org/abs/2504.13903",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:Y0pCki6q_DkC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:Y0pCki6q_DkC",
+    "citations": 2
   },
   {
     "title": "Prompt-with-Me: in-IDE Structured Prompt Management for LLM-Driven Software Engineering",
@@ -198,13 +213,15 @@
         "label": "JetBrains research roundup",
         "url": "https://blog.jetbrains.com/research/2026/03/ai4se-in-2025/"
       }
-    ]
+    ],
+    "citations": 7
   },
   {
     "title": "Understanding Developer Information Needs for Software with Embedded Natural Language Prompts",
     "year": 2025,
     "arxiv": "https://arxiv.org/abs/2507.17264",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:WF5omc3nYNoC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:WF5omc3nYNoC",
+    "citations": 2
   },
   {
     "title": "Using AI-based coding assistants in practice: State of affairs, perceptions, and ways forward",
@@ -212,14 +229,16 @@
     "paper": "https://doi.org/10.1016/j.infsof.2024.107610",
     "venue": "Information and Software Technology",
     "arxiv": "https://arxiv.org/abs/2406.07765",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:UeHWp8X0CEIC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:UeHWp8X0CEIC",
+    "citations": 251
   },
   {
     "title": "When People Come First: A Human-Centered Approach to Computer Science Education",
     "year": 2025,
     "paper": "https://doi.org/10.1145/3724389.3730766",
     "venue": "ACM Conference on Innovation and Technology in Computer Science Education (ITiCSE)",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:YsMSGLbcyi4C"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:YsMSGLbcyi4C",
+    "citations": 1
   },
   {
     "title": "A Design Space for Intelligent and Interactive Writing Assistants",
@@ -227,19 +246,22 @@
     "paper": "https://doi.org/10.1145/3613904.3642697",
     "venue": "CHI",
     "arxiv": "https://arxiv.org/abs/2403.14117",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:qjMakFHDy7sC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:qjMakFHDy7sC",
+    "citations": 296
   },
   {
     "title": "Assessing Consensus of Developers' Views on Code Readability",
     "year": 2024,
     "arxiv": "https://arxiv.org/abs/2407.03790",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:IjCSPb-OGe4C"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:IjCSPb-OGe4C",
+    "citations": 12
   },
   {
     "title": "In-IDE Human-AI Experience in the Era of Large Language Models; A Literature Review",
     "year": 2024,
     "arxiv": "https://arxiv.org/abs/2401.10739",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:9yKSN-GCB0IC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:9yKSN-GCB0IC",
+    "citations": 46
   },
   {
     "title": "Reassessing Java Code Readability Models with a Human-Centered Approach",
@@ -247,7 +269,8 @@
     "paper": "https://doi.org/10.1145/3643916.3644435",
     "venue": "ICPC",
     "arxiv": "https://arxiv.org/abs/2401.14936",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:d1gkVwhDpl0C"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:d1gkVwhDpl0C",
+    "citations": 32
   },
   {
     "title": "Overcoming the Mental Set Effect in Programming Problem Solving",
@@ -265,7 +288,8 @@
         "label": "Internship presentations on LinkedIn",
         "url": "https://lnkd.in/p/dv8XqH7w"
       }
-    ]
+    ],
+    "citations": 4
   },
   {
     "title": "The Effect of Perceptual Load on Performance Within IDE in People with ADHD Symptoms",
@@ -285,12 +309,14 @@
         "label": "Internship presentations on LinkedIn",
         "url": "https://lnkd.in/p/dv8XqH7w"
       }
-    ]
+    ],
+    "citations": 10
   },
   {
     "title": "What Writing Assistants Can Learn from Programming IDEs",
     "year": 2023,
     "arxiv": "https://arxiv.org/abs/2303.16175",
-    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:u-x6o8ySG0sC"
+    "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:u-x6o8ySG0sC",
+    "citations": 0
   }
 ]

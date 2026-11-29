@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHOLAR = "https://scholar.google.com/citations?user=EHnCIIwAAAAJ&hl=en"
-SCHOLAR_RECENT = SCHOLAR + "&view_op=list_works&sortby=pubdate"
+SCHOLAR_WORKS = SCHOLAR + "&pagesize=100"
 ARXIV = "https://export.arxiv.org/api/query?" + urlencode({
     "search_query": "au:Sergeyuk", "start": 0, "max_results": 100,
     "sortBy": "submittedDate", "sortOrder": "descending",
@@ -39,6 +39,39 @@ def title_key(title):
     return key
 
 
+def url_key(url):
+    parts = urlsplit(url)
+    path = parts.path.rstrip("/")
+    if parts.hostname == "doi.org":
+        return path.casefold()
+    if parts.hostname in {"arxiv.org", "export.arxiv.org"}:
+        preprint = re.fullmatch(r"/(?:abs|pdf)/(\d{4}\.\d+)(?:v\d+)?(?:\.pdf)?", path)
+        if preprint:
+            return f"arxiv:{preprint[1]}"
+    return parts._replace(path=path, fragment="").geturl()
+
+
+def keep_study(study, excluded_titles, excluded_ids):
+    return title_key(study["title"]) not in excluded_titles and not any(
+        url_key(study[key]) in excluded_ids for key in ("paper", "arxiv", "scholar") if key in study
+    )
+
+
+def snapshot_studies(studies):
+    # The catalogue is the source of truth for links added by hand.
+    records = []
+    for study in studies:
+        record = {key: value for key, value in study.items() if key not in {"writeups", "videos"}}
+        writeups = [
+            item for item in study.get("writeups", [])
+            if item.get("matched_title") and title_key(item["matched_title"]) == title_key(study["title"])
+        ]
+        if writeups:
+            record["writeups"] = writeups
+        records.append(record)
+    return records
+
+
 def fetch(url):
     request = Request(url, headers={"User-Agent": "HugniaPortfolio/1.0 (+https://github.com/hugnia)"})
     with urlopen(request, timeout=15) as response:
@@ -56,7 +89,13 @@ def parse_scholar(page):
         if href:
             url = urljoin(SCHOLAR, html.unescape(href[1]))
             if urlsplit(url).hostname == "scholar.google.com":
-                studies.append({"title": clean(title[1]), "year": int(year[1]), "scholar": url})
+                study = {"title": clean(title[1]), "year": int(year[1]), "scholar": url}
+                cited_by = re.search(r'<a\b[^>]*class="gsc_a_ac[^"]*"[^>]*>(.*?)</a>', row, re.S)
+                if cited_by:
+                    count = clean(cited_by[1]).replace(",", "")
+                    if not count or count.isdecimal():
+                        study["citations"] = int(count or "0")
+                studies.append(study)
     return studies
 
 
@@ -102,10 +141,10 @@ def merge_studies(*sources):
     studies = []
     for source in sources:
         for incoming in source:
-            identifiers = {(key, incoming[key].casefold()) for key in ("paper", "arxiv") if key in incoming}
+            identifiers = {(key, url_key(incoming[key])) for key in ("paper", "arxiv") if key in incoming}
             match = next(
                 (study for study in studies if title_key(study["title"]) == title_key(incoming["title"])
-                 or any(study.get(key, "").casefold() == value for key, value in identifiers)),
+                 or any(key in study and url_key(study[key]) == value for key, value in identifiers)),
                 None,
             )
             if match is None:
@@ -116,11 +155,15 @@ def merge_studies(*sources):
             for key, value in incoming.items():
                 if key in {"writeups", "videos"}:
                     links = match.get(key, [])
-                    known_urls = {item["url"].rstrip("/") for item in links}
-                    match[key] = links + [item for item in value if item["url"].rstrip("/") not in known_urls]
+                    known_urls = {url_key(item["url"]) for item in links}
+                    match[key] = links + [item for item in value if url_key(item["url"]) not in known_urls]
+                elif key == "citations":
+                    match[key] = value
                 else:
                     match.setdefault(key, value)
-    return sorted(studies, key=lambda study: (-study["year"], title_key(study["title"])))
+    return sorted(studies, key=lambda study: (
+        -study.get("citations", -1), -study["year"], title_key(study["title"])
+    ))
 
 
 def read_article(url):
@@ -128,37 +171,29 @@ def read_article(url):
         page = fetch(url)
     except (OSError, ValueError) as error:
         print(f"Could not read {url}: {error}", file=sys.stderr)
-        return url, "", set()
+        return url, ""
     match = re.search(r"<title\b[^>]*>(.*?)</title>", page, re.I | re.S)
     title = clean(match[1]) if match else ""
     title = re.split(r"\s+(?:—|–|-)\s+(?:JetBrains Research|The JetBrains Blog)", title)[0]
-    dois = re.findall(r"(?:doi\.org/|dl\.acm\.org/doi/(?:abs/|full/)?)(10\.\d+/[\w./()-]+)", page, re.I)
-    preprints = re.findall(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d+)", page, re.I)
-    references = {f"https://doi.org/{doi.casefold().rstrip(').')}" for doi in dois}
-    references.update(f"https://arxiv.org/abs/{identifier}" for identifier in preprints)
-    return url, title, references
+    return url, title
 
 
-def add_matching_writeups(studies, sitemap, archive):
+def add_matching_writeups(studies, sitemap, archive, excluded_links):
     urls = {
         node.text for node in ElementTree.fromstring(sitemap).findall(".//{*}loc")
         if node.text and node.text.startswith("https://kairos.jetbrains.com/research/articles/")
     }
     urls.update(re.findall(r'href="(https://blog\.jetbrains\.com/research/20\d{2}/\d{2}/[a-z0-9-]+/)"', archive))
-    existing = {link["url"].rstrip("/") for study in studies for link in study.get("writeups", [])}
-    urls = {url for url in urls if url.rstrip("/") not in existing}
+    existing = {url_key(link["url"]) for study in studies for link in study.get("writeups", [])}
+    blocked_urls = existing | excluded_links
+    urls = {url for url in urls if url_key(url) not in blocked_urls}
     by_title = {title_key(study["title"]): study for study in studies}
     with ThreadPoolExecutor(max_workers=6) as pool:
-        for url, title, references in pool.map(read_article, sorted(urls)):
+        for url, title in pool.map(read_article, sorted(urls)):
             study = by_title.get(title_key(title))
-            if not study:
-                matches = [item for item in studies if any(
-                    item.get(key, "").casefold() in references for key in ("paper", "arxiv")
-                )]
-                study = matches[0] if len(matches) == 1 else None
-            if study:
+            if title and study:
                 label = "Kairos write-up" if urlsplit(url).hostname == "kairos.jetbrains.com" else "JetBrains write-up"
-                study.setdefault("writeups", []).append({"label": label, "url": url})
+                study.setdefault("writeups", []).append({"label": label, "url": url, "matched_title": title})
 
 
 def link(label, url):
@@ -167,25 +202,32 @@ def link(label, url):
     return f'<a href="{html.escape(url, quote=True)}">{html.escape(label)} <span aria-hidden="true">↗</span></a>'
 
 
-def render(studies):
+def render(studies, excluded_links):
     rows = []
     for study in studies:
         venue = study.get("venue") or ("Preprint" if study.get("arxiv") else "")
         metadata = f'{study["year"]} · {venue}' if venue else str(study["year"])
+        count = study.get("citations", 0)
+        if count >= 10:
+            metadata += f" · {count:,} citations"
         links = []
-        if study.get("paper"):
+        if study.get("paper") and url_key(study["paper"]) not in excluded_links:
             links.append(link(study.get("paper_label", "Paper"), study["paper"]))
-        if study.get("arxiv"):
+        if study.get("arxiv") and url_key(study["arxiv"]) not in excluded_links:
             links.append(link("arXiv", study["arxiv"]))
-        if not links and study.get("scholar"):
+        if not links and study.get("scholar") and url_key(study["scholar"]) not in excluded_links:
             links.append(link("Google Scholar", study["scholar"]))
-        links.extend(link(item["label"], item["url"]) for item in study.get("writeups", []))
-        links.extend(link(item["label"], item["url"]) for item in study.get("videos", []))
+        for kind in ("writeups", "videos"):
+            links.extend(
+                link(item["label"], item["url"])
+                for item in study.get(kind, []) if url_key(item["url"]) not in excluded_links
+            )
+        link_row = f'            <div class="study-links">{"".join(links)}</div>\n' if links else ""
         rows.append(
             "          <li class=\"study\">\n"
             f'            <p class="label">{html.escape(metadata)}</p>\n'
             f'            <h3>{html.escape(study["title"])}</h3>\n'
-            f'            <div class="study-links">{"".join(links)}</div>\n'
+            f"{link_row}"
             "          </li>"
         )
     return "\n".join(rows)
@@ -197,13 +239,17 @@ def main():
     parser.add_argument("--snapshot", type=Path, help="Keep studies discovered on previous runs.")
     args = parser.parse_args()
     baseline = json.loads((ROOT / "data" / "publications.json").read_text())
+    exclusions = json.loads((ROOT / "data" / "publication_exclusions.json").read_text())
+    excluded_titles = {title_key(value) for value in exclusions["studies"] if not value.startswith("https://")}
+    excluded_ids = {url_key(value) for value in exclusions["studies"] if value.startswith("https://")}
+    excluded_links = {url_key(value) for value in exclusions["links"]}
     sources = [baseline]
     if args.snapshot and args.snapshot.is_file():
-        sources.append(json.loads(args.snapshot.read_text()))
+        sources.append(snapshot_studies(json.loads(args.snapshot.read_text())))
     if not args.offline:
         for name, url, parse in (
             ("arXiv", ARXIV, parse_arxiv), ("OpenAlex", OPENALEX, parse_openalex),
-            ("Google Scholar", SCHOLAR_RECENT, parse_scholar),
+            ("Google Scholar", SCHOLAR_WORKS, parse_scholar),
         ):
             try:
                 records = parse(fetch(url))
@@ -215,10 +261,12 @@ def main():
                 if name != "Google Scholar":
                     raise RuntimeError(f"{name} refresh failed: {error}") from error
                 print(f"Google Scholar refresh skipped: {error}", file=sys.stderr)
-    studies = merge_studies(*sources)
+    studies = [
+        study for study in merge_studies(*sources) if keep_study(study, excluded_titles, excluded_ids)
+    ]
     if not args.offline:
         try:
-            add_matching_writeups(studies, fetch(KAIROS), fetch(JETBRAINS))
+            add_matching_writeups(studies, fetch(KAIROS), fetch(JETBRAINS), excluded_links)
         except (OSError, ValueError, ElementTree.ParseError) as error:
             print(f"Write-up discovery skipped: {error}", file=sys.stderr)
 
@@ -228,9 +276,9 @@ def main():
     _, end, after = rest.partition(END)
     if not start or not end:
         raise ValueError("Could not locate the publication list in index.html")
-    index.write_text(f"{before}{START}\n{render(studies)}\n          {END}{after}")
+    index.write_text(f"{before}{START}\n{render(studies, excluded_links)}\n          {END}{after}")
     if args.snapshot and not args.offline:
-        args.snapshot.write_text(json.dumps(studies, ensure_ascii=False, indent=2) + "\n")
+        args.snapshot.write_text(json.dumps(snapshot_studies(studies), ensure_ascii=False, indent=2) + "\n")
     print(f"Rendered {len(studies)} publications")
 
 
