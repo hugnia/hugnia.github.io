@@ -89,6 +89,13 @@ a:focus-visible {
   text-decoration: none;
 }
 
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 1.5rem;
+}
+
 .site-header a:hover,
 .profile-links a:hover {
   text-decoration: underline;
@@ -581,6 +588,9 @@ h3 {
 }
 
 .study-controls:not([hidden]) {
+  --field-inset: 0.75rem;
+  --field-border: #93816d;
+
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem 0.8rem;
@@ -589,6 +599,10 @@ h3 {
 
 .study-search {
   flex: 1 1 12rem;
+}
+
+.study-sort {
+  flex: 0 1 9.25rem;
 }
 
 .study-controls label {
@@ -601,13 +615,53 @@ h3 {
 .study-controls input,
 .study-controls select {
   width: 100%;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--rule);
+  min-height: 2.65rem;
+  padding: 0.55rem var(--field-inset);
+  border: 1px solid var(--field-border);
   border-radius: 0.25rem;
   background: #fbf8f1;
   color: var(--ink);
   font: inherit;
   font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.study-controls input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.study-select {
+  position: relative;
+}
+
+.study-select select {
+  appearance: none;
+  display: block;
+  padding-inline-end: calc(2 * var(--field-inset) + 0.5rem);
+}
+
+.study-select::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--field-inset);
+  width: 0.35rem;
+  height: 0.35rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+  content: "";
+}
+
+@media (forced-colors: active) {
+  .study-select select {
+    appearance: auto;
+  }
+
+  .study-select::after {
+    display: none;
+  }
 }
 
 .study-controls input:focus-visible,
@@ -630,12 +684,12 @@ h3 {
 .study-list {
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--rule);
   list-style: none;
 }
 
 #more-publications summary {
   padding-block: 0.85rem;
+  border-top: 1px solid var(--rule);
   color: var(--accent);
   font-size: 0.95rem;
   font-weight: 600;
@@ -675,6 +729,10 @@ h3 {
 @media (max-width: 34rem) {
   .site-header {
     flex-wrap: wrap;
+  }
+
+  .site-header a {
+    min-height: 2rem;
   }
 
   .site-header nav {
