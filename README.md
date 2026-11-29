@@ -8,7 +8,7 @@ Push this project to the public `hugnia.github.io` repository. In **Settings →
 
 The workflow imports arXiv preprints and published records from Agnia's OpenAlex author profile. It also checks the public Google Scholar profile when available. It merges the results with the checked-in catalogue and the most recent publication snapshot, then uploads the updated site to GitHub Pages. If arXiv or OpenAlex is temporarily unavailable, the workflow fails and the previous Pages deployment stays live.
 
-**Papers & Studies** is ordered by Google Scholar citation count, highest first. The site displays counts of 10 or more. Papers with the same count are sorted by year, newest first, then by title. Entries without a Scholar count appear below ranked entries. When Scholar is unavailable, the workflow uses the last saved counts.
+**Papers & Studies** is ordered by Google Scholar citation count, highest first. Papers with fewer than 10 citations are under **More papers**, and search can open that section when it finds a match. Papers with the same count are sorted by year, newest first, then by title. Entries without a Scholar count appear below the toggle. When Scholar is unavailable, the workflow uses the last saved counts.
 
 The **Selected work** carousel uses the six research contributions from the CV. Edit those cards in `index.html` to change which studies are featured.
 

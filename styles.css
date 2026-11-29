@@ -624,6 +624,19 @@ h3 {
   list-style: none;
 }
 
+#more-publications summary {
+  padding-block: 0.85rem;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#more-publications summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .study {
   padding-block: 1rem 1.15rem;
   border-top: 1px solid var(--rule);

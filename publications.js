@@ -1,6 +1,8 @@
 const search = document.querySelector('.study-search');
 const query = document.querySelector('#study-query');
 const status = document.querySelector('#study-count');
+const morePublications = document.querySelector('#more-publications');
+let moreWasOpen = null;
 const studies = [...document.querySelectorAll('#publication-list .study')].map((item) => ({
   item,
   text: item.textContent.toLocaleLowerCase(),
@@ -13,6 +15,15 @@ function filterStudies() {
     const matches = terms.every((term) => study.text.includes(term));
     study.item.hidden = !matches;
     visible += Number(matches);
+  }
+  if (morePublications && terms.length) {
+    moreWasOpen ??= morePublications.open;
+    morePublications.hidden = !morePublications.querySelector('.study:not([hidden])');
+    morePublications.open = !morePublications.hidden;
+  } else if (morePublications && moreWasOpen !== null) {
+    morePublications.hidden = false;
+    morePublications.open = moreWasOpen;
+    moreWasOpen = null;
   }
   status.textContent = visible ? `${visible} ${visible === 1 ? 'study' : 'studies'}` : 'No studies match your search.';
 }

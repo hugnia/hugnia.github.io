@@ -26,6 +26,7 @@ KAIROS = "https://kairos.jetbrains.com/sitemap.xml"
 JETBRAINS = "https://blog.jetbrains.com/author/agnia-sergeyuk/"
 START = "<!-- publications:start -->"
 END = "<!-- publications:end -->"
+VISIBLE_CITATION_THRESHOLD = 10
 
 
 def clean(value):
@@ -202,13 +203,13 @@ def link(label, url):
     return f'<a href="{html.escape(url, quote=True)}">{html.escape(label)} <span aria-hidden="true">↗</span></a>'
 
 
-def render(studies, excluded_links):
-    rows = []
+def render_list(studies, excluded_links, indent):
+    rows = [f'{indent}<ul class="study-list">']
     for study in studies:
         venue = study.get("venue") or ("Preprint" if study.get("arxiv") else "")
         metadata = f'{study["year"]} · {venue}' if venue else str(study["year"])
         count = study.get("citations", 0)
-        if count >= 10:
+        if count >= VISIBLE_CITATION_THRESHOLD:
             metadata += f" · {count:,} citations"
         links = []
         if study.get("paper") and url_key(study["paper"]) not in excluded_links:
@@ -222,15 +223,35 @@ def render(studies, excluded_links):
                 link(item["label"], item["url"])
                 for item in study.get(kind, []) if url_key(item["url"]) not in excluded_links
             )
-        link_row = f'            <div class="study-links">{"".join(links)}</div>\n' if links else ""
-        rows.append(
-            "          <li class=\"study\">\n"
-            f'            <p class="label">{html.escape(metadata)}</p>\n'
-            f'            <h3>{html.escape(study["title"])}</h3>\n'
-            f"{link_row}"
-            "          </li>"
-        )
+        rows.extend([
+            f'{indent}  <li class="study">',
+            f'{indent}    <p class="label">{html.escape(metadata)}</p>',
+            f'{indent}    <h3>{html.escape(study["title"])}</h3>',
+        ])
+        if links:
+            rows.append(f'{indent}    <div class="study-links">{"".join(links)}</div>')
+        rows.append(f'{indent}  </li>')
+    rows.append(f"{indent}</ul>")
     return "\n".join(rows)
+
+
+def render(studies, excluded_links):
+    ranked = [study for study in studies if study.get("citations", -1) >= VISIBLE_CITATION_THRESHOLD]
+    more = [study for study in studies if 0 <= study.get("citations", -1) < VISIBLE_CITATION_THRESHOLD]
+    uncounted = [study for study in studies if "citations" not in study]
+    sections = []
+    if ranked:
+        sections.append(render_list(ranked, excluded_links, "          "))
+    if more:
+        sections.append(
+            '          <details id="more-publications">\n'
+            f'            <summary>More papers ({len(more)})</summary>\n'
+            f'{render_list(more, excluded_links, "            ")}\n'
+            '          </details>'
+        )
+    if uncounted:
+        sections.append(render_list(uncounted, excluded_links, "          "))
+    return "\n".join(sections)
 
 
 def main():
