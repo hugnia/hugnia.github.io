@@ -14,7 +14,13 @@
         "url": "https://kairos.jetbrains.com/research/articles/code-in-space-ai-and-xr"
       }
     ],
-    "citations": 0
+    "citations": 0,
+    "authors": [
+      "Ilya Zakharov",
+      "Ekaterina Koshchenko",
+      "Agnia Sergeyuk"
+    ],
+    "authors_source": "arxiv"
   },
   {
     "title": "Configurable AI Coding Assistants: Designing For Developers Who Like to Be in Control",
@@ -33,7 +39,14 @@
         "url": "https://kairos.jetbrains.com/research/articles/configurable-ai-coding-assistants"
       }
     ],
-    "citations": 2
+    "citations": 2,
+    "authors": [
+      "Ekaterina Koshchenko",
+      "Jovana Stankovic",
+      "Ilya Zakharov",
+      "Agnia Sergeyuk"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "Deriving Personas to Describe Software Development Team Members in the Era of GenAI",
@@ -41,7 +54,16 @@
     "paper": "https://doi.org/10.1109/icsme67971.2026.00042",
     "venue": "IEEE International Conference on Software Maintenance (ICSM)",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:kNdYIx-mwKoC",
-    "citations": 0
+    "citations": 0,
+    "authors": [
+      "Marie Salomon",
+      "Reid Holmes",
+      "Thomas Fritz",
+      "Ekaterina Koshchenko",
+      "Agnia Sergeyuk",
+      "Gail C. Murphy"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "Developer Interaction Patterns with Proactive AI: A Five-Day Field Study",
@@ -62,7 +84,14 @@
         "url": "https://lnkd.in/p/d2y2_BHq"
       }
     ],
-    "citations": 16
+    "citations": 16,
+    "authors": [
+      "Nadine Kuo",
+      "Agnia Sergeyuk",
+      "Valerie Chen",
+      "Maliheh Izadi"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "Developer Needs and Feasible Features for AI Assistants in IDEs",
@@ -89,7 +118,15 @@
         "url": "https://kairos.jetbrains.com/research/articles/software-developers-on-ai"
       }
     ],
-    "citations": 15
+    "citations": 15,
+    "authors": [
+      "Agnia Sergeyuk",
+      "Ekaterina Koshchenko",
+      "Ilya Zakharov",
+      "Timofey Bryksin",
+      "Maliheh Izadi"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "Does In-IDE Calibration of Large Language Models work at Scale?",
@@ -98,7 +135,17 @@
     "venue": "FSE Industry",
     "arxiv": "https://arxiv.org/abs/2510.22614",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:roLk4NBRz8UC",
-    "citations": 0
+    "citations": 0,
+    "authors": [
+      "Roham Koohestani",
+      "Agnia Sergeyuk",
+      "David Gros",
+      "Claudio Spiess",
+      "Sergey Titov",
+      "Premkumar Devanbu",
+      "Maliheh Izadi"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "Evolving with AI: A Longitudinal Analysis of Developer Logs",
@@ -117,14 +164,33 @@
         "url": "https://kairos.jetbrains.com/research/articles/understanding-ai-impact-on-developer-workflows"
       }
     ],
-    "citations": 8
+    "citations": 8,
+    "authors": [
+      "Agnia Sergeyuk",
+      "Eric Huang",
+      "Dariia Karaeva",
+      "Anastasiia Serova",
+      "Yaroslav Golubev",
+      "Iftekhar Ahmed"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "Exploring multimodal AI--XR interactions for software development: From expert perspectives to semantic code outlines",
     "year": 2026,
     "arxiv": "https://arxiv.org/abs/2611.24334",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:ULOm3_A8WrAC",
-    "citations": 0
+    "citations": 0,
+    "authors": [
+      "Ilya Zakharov",
+      "Alexey Markin",
+      "Konstantin Ostroukhov",
+      "Alexey Perminov",
+      "Roham Koohestani",
+      "Ekaterina Koshchenko",
+      "Agnia Sergeyuk"
+    ],
+    "authors_source": "arxiv"
   },
   {
     "title": "From Disruptions to Discussions: How GenAI Impacts Human Interactions in Software Development",
@@ -132,14 +198,30 @@
     "paper": "https://doi.org/10.1109/tse.2026.3655626",
     "venue": "IEEE Transactions on Software Engineering",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:hqOjcs7Dif8C",
-    "citations": 10
+    "citations": 10,
+    "authors": [
+      "Marie Salomon",
+      "Ekaterina Koshchenko",
+      "Agnia Sergeyuk",
+      "Reid Holmes",
+      "Gail C. Murphy",
+      "Thomas Fritz"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "GAZEAIDE: Recording Gaze Context for Research on AI-Assisted Development",
     "year": 2026,
     "arxiv": "https://arxiv.org/abs/2611.27614",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:YOwf2qJgpHMC",
-    "citations": 0
+    "citations": 0,
+    "authors": [
+      "Heidi Albarazi",
+      "Ilya Zakharov",
+      "Ekaterina Koshchenko",
+      "Agnia Sergeyuk"
+    ],
+    "authors_source": "arxiv"
   },
   {
     "title": "Human-AI experience in integrated development environments: a systematic literature review",
@@ -154,21 +236,42 @@
         "url": "https://kairos.jetbrains.com/research/articles/what-90-studies-say-about-ai-in-the-ide"
       }
     ],
-    "citations": 60
+    "citations": 60,
+    "authors": [
+      "Agnia Sergeyuk",
+      "Ilya Zakharov",
+      "Ekaterina Koshchenko",
+      "Maliheh Izadi"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "Human-Centered AI in Development Environments",
     "year": 2026,
     "paper": "https://doi.org/10.4233/uuid:b60ec43d-77d2-4e5d-be51-58c7ff9499b7",
     "paper_label": "Dissertation",
-    "venue": "TU Delft doctoral dissertation"
+    "venue": "TU Delft doctoral dissertation",
+    "authors": [
+      "Agnia Sergeyuk"
+    ],
+    "authors_source": "manual"
   },
   {
     "title": "The AI Era's Lines of Code? A Case Study on What an Engineer's Token Spend Measures",
     "year": 2026,
     "arxiv": "https://arxiv.org/abs/2611.13396",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:KlAtU1dfN6UC",
-    "citations": 0
+    "citations": 0,
+    "authors": [
+      "Shyam Agarwal",
+      "Olga Lvova",
+      "Agnia Sergeyuk",
+      "Anastasiia Serova",
+      "Timofey Bryksin",
+      "Thomas Zimmermann",
+      "Bogdan Vasilescu"
+    ],
+    "authors_source": "arxiv"
   },
   {
     "title": "Trust-Calibrated Code Review: A Participatory Design Study of Review Workflows for LLM-Generated Multi-File Changes",
@@ -183,7 +286,15 @@
         "url": "https://blog.jetbrains.com/research/2026/10/review-ai-generated/"
       }
     ],
-    "citations": 4
+    "citations": 4,
+    "authors": [
+      "Gullstrand Heander, Lo",
+      "Sergeyuk, Agnia",
+      "Zakharov, Ilya",
+      "Söderberg, Emma",
+      "Mukhortov, Nikita"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "AI in Software Engineering: Perceived Roles and Their Impact on Adoption",
@@ -192,14 +303,26 @@
     "venue": "FSE",
     "arxiv": "https://arxiv.org/abs/2504.20329",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:W7OEmFMy1HYC",
-    "citations": 20
+    "citations": 20,
+    "authors": [
+      "Ilya Zakharov",
+      "Ekaterina Koshchenko",
+      "Agnia Sergeyuk"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "From Teacher to Colleague: How Coding Experience Shapes Developer Perceptions of AI Tools",
     "year": 2025,
     "arxiv": "https://arxiv.org/abs/2504.13903",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:Y0pCki6q_DkC",
-    "citations": 2
+    "citations": 2,
+    "authors": [
+      "Ilya Zakharov",
+      "Ekaterina Koshchenko",
+      "Agnia Sergeyuk"
+    ],
+    "authors_source": "arxiv"
   },
   {
     "title": "Prompt-with-Me: in-IDE Structured Prompt Management for LLM-Driven Software Engineering",
@@ -214,14 +337,28 @@
         "url": "https://blog.jetbrains.com/research/2026/03/ai4se-in-2025/"
       }
     ],
-    "citations": 7
+    "citations": 7,
+    "authors": [
+      "Ziyou Li",
+      "Agnia Sergeyuk",
+      "Maliheh Izadi"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "Understanding Developer Information Needs for Software with Embedded Natural Language Prompts",
     "year": 2025,
     "arxiv": "https://arxiv.org/abs/2507.17264",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:WF5omc3nYNoC",
-    "citations": 2
+    "citations": 2,
+    "authors": [
+      "Jenny T. Liang",
+      "Chenyang Yang",
+      "Agnia Sergeyuk",
+      "Travis D. Breaux",
+      "Brad A. Myers"
+    ],
+    "authors_source": "arxiv"
   },
   {
     "title": "Using AI-based coding assistants in practice: State of affairs, perceptions, and ways forward",
@@ -230,7 +367,14 @@
     "venue": "Information and Software Technology",
     "arxiv": "https://arxiv.org/abs/2406.07765",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:UeHWp8X0CEIC",
-    "citations": 251
+    "citations": 251,
+    "authors": [
+      "Agnia Sergeyuk",
+      "Yaroslav Golubev",
+      "Timofey Bryksin",
+      "Iftekhar Ahmed"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "When People Come First: A Human-Centered Approach to Computer Science Education",
@@ -238,7 +382,15 @@
     "paper": "https://doi.org/10.1145/3724389.3730766",
     "venue": "ACM Conference on Innovation and Technology in Computer Science Education (ITiCSE)",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:YsMSGLbcyi4C",
-    "citations": 1
+    "citations": 1,
+    "authors": [
+      "Ilya Zakharov",
+      "Liudmila Piatnitckaia",
+      "Anastasiia Birillo",
+      "Agnia Sergeyuk",
+      "Maliheh Izadi"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "A Design Space for Intelligent and Interactive Writing Assistants",
@@ -247,21 +399,75 @@
     "venue": "CHI",
     "arxiv": "https://arxiv.org/abs/2403.14117",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:qjMakFHDy7sC",
-    "citations": 296
+    "citations": 296,
+    "authors": [
+      "Lee, Mina",
+      "Gero, Katy Ilonka",
+      "Chung, John Joon Young",
+      "Shum, Simon Buckingham",
+      "Raheja, Vipul",
+      "Shen, Hua",
+      "Venugopalan, Subhashini",
+      "Wambsganss, Thiemo",
+      "Zhou, David",
+      "Alghamdi, Emad A.",
+      "August, Tal",
+      "Bhat, Avinash",
+      "Choksi, Madiha Zahrah",
+      "Dutta, Senjuti",
+      "Guo, Jin L.C.",
+      "Hoque, Md Naimul",
+      "Kim, Yewon",
+      "Knight, Simon",
+      "Neshaei, Seyed Parsa",
+      "Shibani, Antonette",
+      "Shrivastava, Disha",
+      "Shroff, Lila",
+      "Sergeyuk, Agnia",
+      "Stark, Jessi",
+      "Sterman, Sarah",
+      "Wang, Sitong",
+      "Bosselut, Antoine",
+      "Buschek, Daniel",
+      "Chang, Joseph Chee",
+      "Chen, Sherol",
+      "Kreminski, Max",
+      "Park, Joonsuk",
+      "Pea, Roy",
+      "Rho, Eugenia Ha Rim",
+      "Shen, Zejiang",
+      "Siangliulue, Pao"
+    ],
+    "authors_source": "manual"
   },
   {
     "title": "Assessing Consensus of Developers' Views on Code Readability",
     "year": 2024,
     "arxiv": "https://arxiv.org/abs/2407.03790",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:IjCSPb-OGe4C",
-    "citations": 12
+    "citations": 12,
+    "authors": [
+      "Agnia Sergeyuk",
+      "Olga Lvova",
+      "Sergey Titov",
+      "Anastasiia Serova",
+      "Farid Bagirov",
+      "Timofey Bryksin"
+    ],
+    "authors_source": "arxiv"
   },
   {
     "title": "In-IDE Human-AI Experience in the Era of Large Language Models; A Literature Review",
     "year": 2024,
     "arxiv": "https://arxiv.org/abs/2401.10739",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:9yKSN-GCB0IC",
-    "citations": 46
+    "citations": 46,
+    "authors": [
+      "Agnia Sergeyuk",
+      "Sergey Titov",
+      "Maliheh Izadi"
+    ],
+    "authors_source": "arxiv"
   },
   {
     "title": "Reassessing Java Code Readability Models with a Human-Centered Approach",
@@ -270,7 +476,17 @@
     "venue": "ICPC",
     "arxiv": "https://arxiv.org/abs/2401.14936",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&citation_for_view=EHnCIIwAAAAJ:d1gkVwhDpl0C",
-    "citations": 32
+    "citations": 32,
+    "authors": [
+      "Agnia Sergeyuk",
+      "Olga Lvova",
+      "Sergey Titov",
+      "Anastasiia Serova",
+      "Farid Bagirov",
+      "Evgeniia Kirillova",
+      "Timofey Bryksin"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "Overcoming the Mental Set Effect in Programming Problem Solving",
@@ -289,7 +505,14 @@
         "url": "https://lnkd.in/p/dv8XqH7w"
       }
     ],
-    "citations": 4
+    "citations": 4,
+    "authors": [
+      "Agnia Sergeyuk",
+      "Sergey Titov",
+      "Yaroslav Golubev",
+      "Timofey Bryksin"
+    ],
+    "authors_source": "arxiv"
   },
   {
     "title": "The Effect of Perceptual Load on Performance Within IDE in People with ADHD Symptoms",
@@ -310,13 +533,27 @@
         "url": "https://lnkd.in/p/dv8XqH7w"
       }
     ],
-    "citations": 10
+    "citations": 10,
+    "authors": [
+      "Vseslav Kasatskii",
+      "Agnia Sergeyuk",
+      "Anastasiia Serova",
+      "Sergey Titov",
+      "Timofey Bryksin"
+    ],
+    "authors_source": "published"
   },
   {
     "title": "What Writing Assistants Can Learn from Programming IDEs",
     "year": 2023,
     "arxiv": "https://arxiv.org/abs/2303.16175",
     "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&oe=ASCII&user=EHnCIIwAAAAJ&cstart=20&pagesize=80&citation_for_view=EHnCIIwAAAAJ:u-x6o8ySG0sC",
-    "citations": 0
+    "citations": 0,
+    "authors": [
+      "Sergey Titov",
+      "Agnia Sergeyuk",
+      "Timofey Bryksin"
+    ],
+    "authors_source": "arxiv"
   }
 ]

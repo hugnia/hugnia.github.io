@@ -20,13 +20,14 @@ ARXIV = "https://export.arxiv.org/api/query?" + urlencode({
 })
 OPENALEX = "https://api.openalex.org/works?" + urlencode({
     "filter": "author.id:A5048973290", "per_page": 100,
-    "select": "display_name,doi,publication_year,primary_location,type",
+    "select": "display_name,doi,publication_year,primary_location,type,authorships",
 })
 KAIROS = "https://kairos.jetbrains.com/sitemap.xml"
 JETBRAINS = "https://blog.jetbrains.com/author/agnia-sergeyuk/"
 START = "<!-- publications:start -->"
 END = "<!-- publications:end -->"
 VISIBLE_CITATION_THRESHOLD = 10
+AUTHOR_SOURCE_PRIORITY = {"indexed_preprint": 1, "arxiv": 2, "published": 3, "manual": 4}
 
 
 def clean(value):
@@ -38,6 +39,15 @@ def title_key(title):
     if key == "understandingpromptprogrammingtasksandquestions":
         return "understandingdeveloperinformationneedsforsoftwarewithembeddednaturallanguageprompts"
     return key
+
+
+def abbreviate_author(name):
+    if "," in name:
+        family, given = (part.strip() for part in name.split(",", 1))
+    else:
+        given, _, family = name.rpartition(" ")
+    initials = " ".join(f"{part[0]}." for part in re.findall(r"[^\W\d_]+", given))
+    return f"{initials} {family}" if initials else family
 
 
 def url_key(url):
@@ -59,7 +69,7 @@ def keep_study(study, excluded_titles, excluded_ids):
 
 
 def snapshot_studies(studies):
-    # The catalogue is the source of truth for links added by hand.
+    # The catalogue is the source of truth for links and author lists added by hand.
     records = []
     for study in studies:
         record = {key: value for key, value in study.items() if key not in {"writeups", "videos"}}
@@ -69,6 +79,9 @@ def snapshot_studies(studies):
         ]
         if writeups:
             record["writeups"] = writeups
+        if record.get("authors_source") == "manual":
+            record.pop("authors", None)
+            record.pop("authors_source")
         records.append(record)
     return records
 
@@ -103,8 +116,8 @@ def parse_scholar(page):
 def parse_arxiv(feed):
     studies = []
     for entry in ElementTree.fromstring(feed).findall("{*}entry"):
-        authors = {title_key(author.findtext("{*}name", "")) for author in entry.findall("{*}author")}
-        if "agniasergeyuk" not in authors:
+        authors = [clean(author.findtext("{*}name", "")) for author in entry.findall("{*}author")]
+        if not any(title_key(author) == "agniasergeyuk" for author in authors):
             continue
         identifier = re.search(r"/abs/(\d{4}\.\d+)", entry.findtext("{*}id", ""))
         if identifier:
@@ -112,6 +125,8 @@ def parse_arxiv(feed):
                 "title": clean(entry.findtext("{*}title", "")),
                 "year": int(entry.findtext("{*}published")[:4]),
                 "arxiv": f"https://arxiv.org/abs/{identifier[1]}",
+                "authors": [author for author in authors if author],
+                "authors_source": "arxiv",
             })
     return studies
 
@@ -134,6 +149,13 @@ def parse_openalex(payload):
                 record["venue"] = venue
         else:
             continue
+        authors = [
+            clean(authorship.get("raw_author_name") or (authorship.get("author") or {}).get("display_name") or "")
+            for authorship in work.get("authorships", [])
+        ]
+        if authors and all(authors):
+            record["authors"] = authors
+            record["authors_source"] = "indexed_preprint" if preprint else "published"
         studies.append(record)
     return studies
 
@@ -153,6 +175,13 @@ def merge_studies(*sources):
                 continue
             if "paper" in incoming and "paper" not in match:
                 match.update({key: incoming[key] for key in ("title", "year")})
+            if incoming.get("authors") and (
+                not match.get("authors")
+                or AUTHOR_SOURCE_PRIORITY.get(incoming.get("authors_source"), 0)
+                >= AUTHOR_SOURCE_PRIORITY.get(match.get("authors_source"), 0)
+            ):
+                match["authors"] = incoming["authors"]
+                match["authors_source"] = incoming.get("authors_source")
             for key, value in incoming.items():
                 if key in {"writeups", "videos"}:
                     links = match.get(key, [])
@@ -160,7 +189,7 @@ def merge_studies(*sources):
                     match[key] = links + [item for item in value if url_key(item["url"]) not in known_urls]
                 elif key == "citations":
                     match[key] = value
-                else:
+                elif key not in {"authors", "authors_source"}:
                     match.setdefault(key, value)
     return sorted(studies, key=lambda study: (
         -study.get("citations", -1), -study["year"], title_key(study["title"])
@@ -224,10 +253,16 @@ def render_list(studies, excluded_links, indent):
                 for item in study.get(kind, []) if url_key(item["url"]) not in excluded_links
             )
         rows.extend([
-            f'{indent}  <li class="study">',
+            f'{indent}  <li class="study" data-year="{study["year"]}">',
             f'{indent}    <p class="label">{html.escape(metadata)}</p>',
             f'{indent}    <h3>{html.escape(study["title"])}</h3>',
         ])
+        authors = [html.escape(abbreviate_author(name)) for name in study.get("authors", [])]
+        if authors:
+            author_line = ", ".join(
+                f"<strong>{name}</strong>" if name == "A. Sergeyuk" else name for name in authors
+            )
+            rows.append(f'{indent}    <p class="paper-authors">{author_line}</p>')
         if links:
             rows.append(f'{indent}    <div class="study-links">{"".join(links)}</div>')
         rows.append(f'{indent}  </li>')

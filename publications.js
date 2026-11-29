@@ -1,10 +1,15 @@
-const search = document.querySelector('.study-search');
+const catalogue = document.querySelector('#publication-list');
+const studyControls = document.querySelector('.study-controls');
 const query = document.querySelector('#study-query');
+const order = document.querySelector('#study-order');
 const status = document.querySelector('#study-count');
 const morePublications = document.querySelector('#more-publications');
 let moreWasOpen = null;
 const studies = [...document.querySelectorAll('#publication-list .study')].map((item) => ({
   item,
+  originalList: item.parentElement,
+  year: Number(item.dataset.year),
+  title: item.querySelector('h3').textContent,
   text: item.textContent.toLocaleLowerCase(),
 }));
 
@@ -16,11 +21,11 @@ function filterStudies() {
     study.item.hidden = !matches;
     visible += Number(matches);
   }
-  if (morePublications && terms.length) {
+  if (morePublications && order.value === 'citations' && terms.length) {
     moreWasOpen ??= morePublications.open;
     morePublications.hidden = !morePublications.querySelector('.study:not([hidden])');
     morePublications.open = !morePublications.hidden;
-  } else if (morePublications && moreWasOpen !== null) {
+  } else if (morePublications && order.value === 'citations' && moreWasOpen !== null) {
     morePublications.hidden = false;
     morePublications.open = moreWasOpen;
     moreWasOpen = null;
@@ -28,10 +33,30 @@ function filterStudies() {
   status.textContent = visible ? `${visible} ${visible === 1 ? 'study' : 'studies'}` : 'No studies match your search.';
 }
 
-if (search && studies.length) {
-  search.hidden = false;
+if (catalogue && studyControls && studies.length) {
+  const citationGroups = [...catalogue.children];
+  const yearList = document.createElement('ul');
+  yearList.className = 'study-list';
+  catalogue.append(yearList);
+  const chronologically = [...studies].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+
+  function sortStudies() {
+    const byYear = order.value === 'year';
+    for (const study of byYear ? chronologically : studies) {
+      const list = byYear ? yearList : study.originalList;
+      list.append(study.item);
+    }
+    for (const group of citationGroups) {
+      group.hidden = byYear;
+    }
+    yearList.hidden = !byYear;
+    filterStudies();
+  }
+
+  studyControls.hidden = false;
   query.addEventListener('input', filterStudies);
-  filterStudies();
+  order.addEventListener('change', sortStudies);
+  sortStudies();
 }
 
 const track = document.querySelector('#featured-work');
