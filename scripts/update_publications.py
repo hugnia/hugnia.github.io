@@ -64,7 +64,7 @@ def url_key(url):
 
 def keep_study(study, excluded_titles, excluded_ids):
     return title_key(study["title"]) not in excluded_titles and not any(
-        url_key(study[key]) in excluded_ids for key in ("paper", "arxiv", "scholar") if key in study
+        url_key(study[key]) in excluded_ids for key in ("paper", "arxiv", "openreview", "scholar") if key in study
     )
 
 
@@ -72,7 +72,7 @@ def snapshot_studies(studies):
     # The catalogue is the source of truth for links and author lists added by hand.
     records = []
     for study in studies:
-        record = {key: value for key, value in study.items() if key not in {"writeups", "videos"}}
+        record = {key: value for key, value in study.items() if key not in {"writeups", "videos", "openreview"}}
         writeups = [
             item for item in study.get("writeups", [])
             if item.get("matched_title") and title_key(item["matched_title"]) == title_key(study["title"])
@@ -237,7 +237,7 @@ def render_list(studies, excluded_links, indent):
     rows = [f'{indent}<ul class="study-list">']
     for study in studies:
         title = study["title"]
-        venue = study.get("venue") or ("Preprint" if study.get("arxiv") else "")
+        venue = study.get("venue") or ("Preprint" if study.get("arxiv") or study.get("openreview") else "")
         metadata = f'{study["year"]} · {venue}' if venue else str(study["year"])
         count = study.get("citations", 0)
         if count >= VISIBLE_CITATION_THRESHOLD:
@@ -247,6 +247,8 @@ def render_list(studies, excluded_links, indent):
             links.append(link(study.get("paper_label", "Paper"), study["paper"], title))
         if study.get("arxiv") and url_key(study["arxiv"]) not in excluded_links:
             links.append(link("arXiv", study["arxiv"], title))
+        if study.get("openreview") and url_key(study["openreview"]) not in excluded_links:
+            links.append(link("OpenReview", study["openreview"], title))
         if not links and study.get("scholar") and url_key(study["scholar"]) not in excluded_links:
             links.append(link("Google Scholar", study["scholar"], title))
         for kind in ("writeups", "videos"):

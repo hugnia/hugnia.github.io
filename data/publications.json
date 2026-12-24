@@ -297,6 +297,19 @@
     "authors_source": "published"
   },
   {
+    "title": "What Makes Coding-Agent Solutions Worth More? Developers’ Stated Willingness to Pay",
+    "year": 2026,
+    "openreview": "https://openreview.net/forum?id=RLsYpAyUWN",
+    "authors": [
+      "Ilia Alenabi",
+      "Agnia Sergeyuk",
+      "Yaroslav Zharov",
+      "Marco Lambrecht",
+      "Maliheh Izadi"
+    ],
+    "authors_source": "manual"
+  },
+  {
     "title": "AI in Software Engineering: Perceived Roles and Their Impact on Adoption",
     "year": 2025,
     "paper": "https://doi.org/10.1145/3696630.3730563",
