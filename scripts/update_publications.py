@@ -226,15 +226,17 @@ def add_matching_writeups(studies, sitemap, archive, excluded_links):
                 study.setdefault("writeups", []).append({"label": label, "url": url, "matched_title": title})
 
 
-def link(label, url):
+def link(label, url, title):
     if urlsplit(url).scheme != "https" or not urlsplit(url).hostname:
         raise ValueError(f"Expected an HTTPS publication link: {url}")
-    return f'<a href="{html.escape(url, quote=True)}">{html.escape(label)} <span aria-hidden="true">↗</span></a>'
+    name = html.escape(f"{label} for {title}", quote=True)
+    return f'<a href="{html.escape(url, quote=True)}" aria-label="{name}">{html.escape(label)} <span aria-hidden="true">↗</span></a>'
 
 
 def render_list(studies, excluded_links, indent):
     rows = [f'{indent}<ul class="study-list">']
     for study in studies:
+        title = study["title"]
         venue = study.get("venue") or ("Preprint" if study.get("arxiv") else "")
         metadata = f'{study["year"]} · {venue}' if venue else str(study["year"])
         count = study.get("citations", 0)
@@ -242,20 +244,20 @@ def render_list(studies, excluded_links, indent):
             metadata += f" · {count:,} citations"
         links = []
         if study.get("paper") and url_key(study["paper"]) not in excluded_links:
-            links.append(link(study.get("paper_label", "Paper"), study["paper"]))
+            links.append(link(study.get("paper_label", "Paper"), study["paper"], title))
         if study.get("arxiv") and url_key(study["arxiv"]) not in excluded_links:
-            links.append(link("arXiv", study["arxiv"]))
+            links.append(link("arXiv", study["arxiv"], title))
         if not links and study.get("scholar") and url_key(study["scholar"]) not in excluded_links:
-            links.append(link("Google Scholar", study["scholar"]))
+            links.append(link("Google Scholar", study["scholar"], title))
         for kind in ("writeups", "videos"):
             links.extend(
-                link(item["label"], item["url"])
+                link(item["label"], item["url"], title)
                 for item in study.get(kind, []) if url_key(item["url"]) not in excluded_links
             )
         rows.extend([
             f'{indent}  <li class="study" data-year="{study["year"]}">',
             f'{indent}    <p class="label">{html.escape(metadata)}</p>',
-            f'{indent}    <h3>{html.escape(study["title"])}</h3>',
+            f'{indent}    <h3>{html.escape(title)}</h3>',
         ])
         authors = [html.escape(abbreviate_author(name)) for name in study.get("authors", [])]
         if authors:
